@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>DAO Governance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Chakra+Petch:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- wallet overlay -->
+<div class="overlay" id="overlay">
+    <div class="logo-icon" style="width:56px;height:56px;font-size:28px;">⬡</div>
+    <h2>DAO GOVERNANCE</h2>
+    <p>Connect your MetaMask wallet to continue</p>
+    <button class="btn" onclick="connectWallet()">CONNECT WALLET</button>
+    <p id="overlayErr"></p>
+</div>
+
+<div id="app">
+    <header>
+        <div class="logo">
+            <div class="logo-icon">⬡</div>
+            <div>
+                <div class="logo-text">DAO GOVERNANCE</div>
+                <div class="logo-sub">ON-CHAIN · DECENTRALISED</div>
+            </div>
+        </div>
+        <button id="connectBtn" onclick="connectWallet()">CONNECT WALLET</button>
+    </header>
+
+    <div style="height:24px"></div>
+
+    <!-- wallet stats -->
+    <div class="section-title">WALLET INFO</div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">GOV BALANCE</div>
+            <div class="stat-value" id="statBalance">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">VOTING POWER</div>
+            <div class="stat-value amber" id="statVotingPower">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">DELEGATED TO</div>
+            <div class="stat-value blue" id="statDelegate">—</div>
+        </div>
+    </div>
+
+    <!-- delegation -->
+    <div class="section-title">DELEGATION</div>
+    <div class="panel">
+        <div class="panel-header">DELEGATE VOTING POWER</div>
+        <div class="field">
+            <label>DELEGATE ADDRESS</label>
+            <input id="delegateeInput" placeholder="0x… or leave blank to self-delegate"/>
+        </div>
+        <div class="btn-row">
+            <button class="btn" id="delegateBtn" onclick="delegateVotes()">DELEGATE</button>
+            <button class="btn" onclick="selfDelegate()">SELF-DELEGATE</button>
+        </div>
+    </div>
+
+    <!-- proposals -->
+    <div class="section-title">ACTIVE PROPOSALS</div>
+    <div class="panel">
+        <div class="panel-header proposals-header">
+            <span>GOVERNANCE PROPOSALS</span>
+            <button class="btn btn-sm" onclick="loadProposals()">↺ REFRESH</button>
+        </div>
+        <div class="field">
+            <label>ADD PROPOSAL ID (paste a proposalId to track)</label>
+            <div class="input-row">
+                <input id="proposalIdInput" placeholder="0x… proposal ID (uint256)"/>
+                <button class="btn" onclick="addProposalById()">ADD</button>
+            </div>
+        </div>
+        <div id="proposalsList">
+            <p class="empty-msg">No proposals tracked yet. Add a proposal ID above.</p>
+        </div>
+    </div>
+
+    <!-- activity log -->
+    <div class="section-title">ACTIVITY LOG</div>
+    <div class="log-box" id="logBox">
+        <span class="log-info">[SYSTEM] DAO Governance dApp ready.</span>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

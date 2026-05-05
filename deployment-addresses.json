@@ -1,0 +1,11 @@
+{
+  "network": "sepolia",
+  "deployedAt": "2026-05-05T22:36:11.055Z",
+  "deployer": "0xb914Baa3d17f129c02B8103a9011AF7c60a56254",
+  "GovernanceToken": "0xa637114570D40E35d40d44fa171093f9E1B1e34e",
+  "TimelockController": "0x607C5FB1538D41cA7CcC2A91e1C52d60115c33ae",
+  "MyGovernor": "0xAB2b511b15B3410162043B2F60165EABC43002fD",
+  "Treasury": "0xB0bfFFe70bCBb49EaE0B9fbC4ccb43a89FaFc977",
+  "Box": "0xC87b35716b0E692E13e4E01FD00f5e34105eA7C1",
+  "FeeSettings": "0xEdf99c8C25aCC9b5f52515940D6a04605bDcf81b"
+}
